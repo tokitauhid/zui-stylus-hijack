@@ -86,9 +86,9 @@ Consequently, **true hold-while-dragging erase is prevented by the pen/digitizer
 ### ZUI Dynamic Palm Rejection (`BigPalmInputPolicy`, `classes3.dex`)
 When the foreground app changes, `BigPalmInputPolicy.updateBigPalmInfoStatus()` calls `isPenWhiteApp(topPackageName)`:
 1. Checks `WhiteListManager.isBigpalmWhitePackage(pkg)`.
-2. Checks `mPalmRejectionCustomPackages.contains(pkg)` (populated from `Settings.System` key `pen_palm_rejection_custom_packages` and live-updated via `BigPalmContentObserver`).
+2. Checks `mPalmRejectionCustomPackages.contains(pkg)` (populated from `Settings.System` key `pen_palm_rejection_custom_packages` and live-updated via `BigPalmContentObserver`). Note that Lenovo's `PenService.apk` (`SystemSettings.getPenPalmRejectionCustomPackages` / `PalmRejectionAppsActivity`) splits and joins this setting with semicolons (`;`).
 
-If `isPenWhiteApp()` returns `false`, ZUI sets `mSecondaryBigpalmMode = 2` (`notifyCurrentTopWhiteApp: reject : 0`) and writes `2` to `/sys/devices/platform/goodix_ts.0/writemode` via HIDL `vendor.lenovo.hardware.touchscreen@1.0-service`. Whitelisted packages receive `mode = 1` (`writemode = 1`).
+If `isPenWhiteApp()` returns `false`, ZUI sets `mSecondaryBigpalmMode = 2` (`notifyCurrentTopWhiteApp: reject : 0`) if `isGameAppPackage(pkg)` is `true` (e.g., if the app was added to ZUI Game Mode), or `0` otherwise, and writes that value to `/sys/devices/platform/goodix_ts.0/writemode` via HIDL `vendor.lenovo.hardware.touchscreen@1.0-service`. Whitelisted packages receive `mode = 1` (`writemode = 1`).
 
 ---
 

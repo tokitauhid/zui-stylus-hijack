@@ -33,7 +33,7 @@ Usage: palm-rejection.sh [-s <serial> | --serial <serial>] <command> [args...]
 
 Manage ZUI's custom stylus palm-rejection whitelist (Settings.System
 `pen_palm_rejection_custom_packages`) over ADB. Works immediately without a
-reboot and persists across reboots.
+reboot and persists across reboots (uses ZUI's native `;` delimiter).
 
 Commands:
   list                 Show currently whitelisted packages
@@ -68,7 +68,7 @@ pick_serial() {
 
 read_current_list() {
   local raw
-  raw="$(adb -s "$SERIAL" shell settings get system "$SETTING_KEY" | tr -d '\r' | tr -d '[:space:]')"
+  raw="$(adb -s "$SERIAL" shell settings get system "$SETTING_KEY" | tr -d '\r' | tr -d '[:space:]' | tr ',' ';')"
   if [ -z "$raw" ] || [ "$raw" = "null" ]; then
     printf '%s\n' ""
   else
@@ -82,9 +82,9 @@ write_list() {
     adb -s "$SERIAL" shell settings delete system "$SETTING_KEY" >/dev/null
     echo "Cleared $SETTING_KEY."
   else
-    adb -s "$SERIAL" shell settings put system "$SETTING_KEY" "$joined"
+    adb -s "$SERIAL" shell "settings put system $SETTING_KEY '$joined'"
     echo "Updated $SETTING_KEY:"
-    printf '%s\n' "$joined" | tr ',' '\n' | sed 's/^/  - /'
+    printf '%s\n' "$joined" | tr ';' '\n' | sed 's/^/  - /'
   fi
 }
 
@@ -95,7 +95,7 @@ merge_and_write() {
   local item existing found
 
   if [ -n "$current" ]; then
-    IFS=',' read -r -a existing_arr <<< "$current"
+    IFS=';' read -r -a existing_arr <<< "$current"
     for item in "${existing_arr[@]}"; do
       [ -z "$item" ] && continue
       found=0
@@ -127,7 +127,7 @@ merge_and_write() {
 
   local joined=""
   if [ "${#merged[@]}" -gt 0 ]; then
-    local IFS=','
+    local IFS=';'
     joined="${merged[*]}"
   fi
   write_list "$joined"
@@ -144,7 +144,7 @@ remove_and_write() {
 
   local -a kept=()
   local item
-  IFS=',' read -r -a existing_arr <<< "$current"
+  IFS=';' read -r -a existing_arr <<< "$current"
   for item in "${existing_arr[@]}"; do
     [ -z "$item" ] && continue
     if [ "$item" != "$target" ]; then
@@ -154,7 +154,7 @@ remove_and_write() {
 
   local joined=""
   if [ "${#kept[@]}" -gt 0 ]; then
-    local IFS=','
+    local IFS=';'
     joined="${kept[*]}"
   fi
   write_list "$joined"
@@ -208,7 +208,7 @@ case "$CMD" in
       echo "$SETTING_KEY: (not set)"
     else
       echo "$SETTING_KEY:"
-      printf '%s\n' "$cur" | tr ',' '\n' | sed '/^$/d; s/^/  - /'
+      printf '%s\n' "$cur" | tr ';' '\n' | sed '/^$/d; s/^/  - /'
     fi
     ;;
   add)
@@ -216,10 +216,11 @@ case "$CMD" in
       echo "Error: 'add' requires at least one package name." >&2
       exit 1
     fi
-    # Support passing comma-separated or space-separated package names
+    # Support passing semicolon/comma-separated or space-separated package names
     expanded=()
     for arg in "$@"; do
-      IFS=',' read -r -a parts <<< "$arg"
+      normalized="${arg//,/;}"
+      IFS=';' read -r -a parts <<< "$normalized"
       for p in "${parts[@]}"; do
         [ -n "$p" ] && expanded+=("$p")
       done

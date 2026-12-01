@@ -81,10 +81,10 @@ By default, ZUI's `BigPalmInputPolicy` rejects third-party note apps (`mSecondar
 
 ### Option 1: One-Line Command (No Reboot Required)
 
-Run once over ADB (persists across reboots):
+Run once over ADB (persists across reboots; ZUI separates packages with `;`):
 
 ```bash
-adb shell settings put system pen_palm_rejection_custom_packages "com.xnotes,com.fluidtouch.noteshelf3,com.brakefield.painter"
+adb shell 'settings put system pen_palm_rejection_custom_packages "com.xnotes;com.fluidtouch.noteshelf3;com.brakefield.painter"'
 ```
 
 Find any installed app's package name:
