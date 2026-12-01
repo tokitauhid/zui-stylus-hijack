@@ -1,0 +1,11 @@
+# Lenovo Precision Pen 3 (Vendor 0x17ef, Product 0x612b)
+# Active v1.2.0 profile:
+# - Emits standard Android PAGE_UP (single press) and PAGE_DOWN (double press)
+#   past ZUI and Android 14 PhoneWindowManager to any stylus, note, PDF, or
+#   Key Mapper app.
+# - 0x0c0602/0x0c0603/0x0c0604 left unmapped to prevent ZUI interception.
+# - Keep 0x0c0605 as PEN_BT_DISCONNECT for ZUI disconnect/battery tracking.
+
+key usage 0x0c0600   PAGE_UP
+key usage 0x0c0601   PAGE_DOWN
+key usage 0x0c0605   PEN_BT_DISCONNECT

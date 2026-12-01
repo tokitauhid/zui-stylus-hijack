@@ -1,0 +1,13 @@
+# Lenovo Precision Pen 3 (Vendor 0x17ef, Product 0x612b)
+# Remapped from proprietary ZUI PEN_* keycodes to standard Android 14
+# STYLUS_BUTTON_* keycodes so ZUI BluetoothPenInputPolicy stops hijacking them.
+# Note: On Android 14 / ZUI (TB138FC), PhoneWindowManager.interceptKeyBeforeQueueing
+# intercepts KEYCODE_STYLUS_BUTTON_* before apps receive them; use universal-pagekeys.kl instead.
+# Keep 0x0c0605 as PEN_BT_DISCONNECT so ZUI disconnect tracking stays intact.
+
+key usage 0x0c0600   STYLUS_BUTTON_PRIMARY
+key usage 0x0c0601   STYLUS_BUTTON_SECONDARY
+key usage 0x0c0602   STYLUS_BUTTON_TERTIARY
+key usage 0x0c0603   STYLUS_BUTTON_TAIL
+key usage 0x0c0604   STYLUS_BUTTON_PRIMARY
+key usage 0x0c0605   PEN_BT_DISCONNECT

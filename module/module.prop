@@ -1,0 +1,6 @@
+id=zui_stylus_hijack
+name=ZUI Stylus Button Hijack (Lenovo Precision Pen 3)
+version=v1.2.0
+versionCode=3
+author=tokitauhid
+description=Systemless KeyLayout overlay for Lenovo Precision Pen 3 (17ef:612b) and goodix_ts,pen (beef:dead) on ZUI / Android 14. Frees the pen side button from ZUI interception and maps standard Android keycodes (PAGE_UP, PAGE_DOWN, BUTTON_7) usable across any stylus, note-taking, drawing, or PDF app.

@@ -1,0 +1,12 @@
+# Lenovo Precision Pen 3 (Vendor 0x17ef, Product 0x612b)
+# Observed on TB138FC (Android 14 / ZUI):
+# - Emits 1ms momentary firmware pulses on press/double-click/hold over Bluetooth HID.
+# - Mapping 0x0c0600 -> PAGE_UP and 0x0c0601 -> PAGE_DOWN sends standard Android
+#   keycodes past ZUI and PhoneWindowManager to any stylus, note-taking, drawing,
+#   PDF, presentation, or Key Mapper app.
+# - 0x0c0602/0x0c0603/0x0c0604 are intentionally left unmapped to prevent ZUI interception.
+# - Keep 0x0c0605 as PEN_BT_DISCONNECT for ZUI disconnect/battery tracking.
+
+key usage 0x0c0600   PAGE_UP
+key usage 0x0c0601   PAGE_DOWN
+key usage 0x0c0605   PEN_BT_DISCONNECT
